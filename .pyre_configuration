@@ -1,0 +1,13 @@
+{
+  "source_directories": [
+    {
+      "import_root": "services/aml-engine",
+      "source": "services/aml-engine"
+    }
+  ],
+  "search_path": [
+    "services/aml-engine/.venv/Lib/site-packages"
+  ],
+  "python_version": "3.11",
+  "python_path": "services/aml-engine/.venv/Scripts/python.exe"
+}

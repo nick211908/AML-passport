@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  aml-engine:
+    build:
+      context: ./services/aml-engine
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/aml-engine:/app
+    environment:
+      - ENV=dev
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
