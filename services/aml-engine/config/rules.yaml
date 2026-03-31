@@ -1,0 +1,25 @@
+rules:
+  - rule_id: round_amount
+    description: "WARN if amount is round (multiple of 1000) and >= 1000"
+    severity: WARN
+    condition: "features['round_amount_flag'] == True"
+
+  - rule_id: geo_risk
+    description: "CRITICAL if destination is high-risk country"
+    severity: CRITICAL
+    condition: "features['geo_risk_score'] == True"
+
+  - rule_id: velocity
+    description: "WARN if sender makes > 5 transactions in 1 hour"
+    severity: WARN
+    condition: "features.get('velocity_1h', 0) > 5"
+
+  - rule_id: new_account
+    description: "WARN if sender is a new account"
+    severity: WARN
+    condition: "features['new_account_flag'] == True"
+
+  - rule_id: high_amount
+    description: "CRITICAL if transaction amount exceeds 50000"
+    severity: CRITICAL
+    condition: "features['high_amount_flag'] == True"
